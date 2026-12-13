@@ -151,6 +151,22 @@ input::placeholder {
     background: #fff;
 }
 
+/* Scope notice */
+
+.scope-notice {
+    padding: 14px;
+    margin-bottom: 20px;
+    background: #fff8e7;
+    border: 1px solid #ead9a8;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.scope-notice p {
+    margin: 6px 0 0;
+    line-height: 1.5;
+}
+
 
 /* Song information */
 

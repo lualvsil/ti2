@@ -1,12 +1,14 @@
 // Identify by audio
 $("identify-audio-button").addEventListener("click", async () => {
     const audio = $("audio-file").files[0];
-
+    
     if (!audio) {
         $("audio-status").textContent = "Selecione um arquivo de áudio.";
         return;
     }
 
+    resetReview()
+    
     await identifyAudio(audio);
 });
 
@@ -160,6 +162,7 @@ $("identify-image-button").addEventListener('click', async () => {
     if (file === undefined)
         return
 
+    resetReview()
     $("identify-image-button").disabled = true
     
     try {

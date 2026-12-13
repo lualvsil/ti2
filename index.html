@@ -58,6 +58,15 @@
             </div>
         </details>
 
+        <section class="scope-notice">
+            <strong>Finalidade do sistema</strong>
+            <p>
+                O Music Finder destina-se exclusivamente à identificação
+                e interpretação de músicas. Não utilize o sistema para
+                identificar pessoas ou analisar informações pessoais.
+            </p>
+        </section>
+
         <!-- Song information -->
         <section class="music-section">
             <h2>Informações da música</h2>
@@ -91,7 +100,14 @@
                 </div>
             </div>
 
-            <button type="button" id="interpret-button" class="primary-button">
+            <div class="review-control">
+                <label>
+                    <input type="checkbox" id="review-confirmation">
+                    Revisei as informações da música e confirmei que estão corretas.
+                </label>
+            </div>
+
+            <button type="button" id="interpret-button" class="primary-button" disabled>
                 Interpretar música
             </button>
         </section>
@@ -252,6 +268,16 @@
             else
                 $("audio-file-name").textContent = file.name
         })
+
+        $("review-confirmation").addEventListener("change", () => {
+            $("interpret-button").disabled =
+                !$("review-confirmation").checked
+        })
+
+        function resetReview() {
+            $("review-confirmation").checked = false
+            $("interpret-button").disabled = true
+        }
     </script>
     <script src="script.js"></script>
     <script src="identification.js"></script>
