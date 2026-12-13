@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+
+        <header class="header">
+            <h1>Music Finder</h1>
+            <p>Identifique e interprete músicas</p>
+        </header>
+
+        <!-- API keys -->
+        <details class="api-config">
+            <summary>Configurações das APIs</summary>
+
+            <div class="api-config-content">
+                <div class="api-group">
+                    <h3>ACRCloud</h3>
+
+                    <label for="acr-access-key">Access Key</label>
+                    <input
+                        type="password"
+                        id="acr-access-key"
+                        placeholder="Access Key"
+                    >
+
+                    <label for="acr-access-secret">Access Secret</label>
+                    <input
+                        type="password"
+                        id="acr-access-secret"
+                        placeholder="Access Secret"
+                    >
+
+                    <label for="acr-host">Host</label>
+                    <input
+                        type="text"
+                        id="acr-host"
+                        placeholder="Host ACRCloud"
+                    >
+                </div>
+
+                <div class="api-group">
+                    <h3>Google Gemini</h3>
+
+                    <label for="gemini-key">Chave da API</label>
+                    <input
+                        type="password"
+                        id="gemini-key"
+                        placeholder="Chave Gemini"
+                    >
+                </div>
+            </div>
+        </details>
+
+        <!-- Song information -->
+        <section class="music-section">
+            <h2>Informações da música</h2>
+
+            <div class="music-fields">
+                <div class="field">
+                    <label for="track-title">Nome da música</label>
+                    <input
+                        type="text"
+                        id="track-title"
+                        placeholder="Título da música"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="track-artist">Banda / artista</label>
+                    <input
+                        type="text"
+                        id="track-artist"
+                        placeholder="Artista"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="track-album">Álbum</label>
+                    <input
+                        type="text"
+                        id="track-album"
+                        placeholder="Álbum"
+                    >
+                </div>
+            </div>
+
+            <button type="button" id="interpret-button" class="primary-button">
+                Interpretar música
+            </button>
+        </section>
+
+        <!-- Alternative identification methods -->
+        <section class="identification-section">
+            <h2>Identificar música</h2>
+
+            <div class="identification-options">
+                <!-- Audio identification -->
+                <div class="identification-card">
+                    <div class="card-header">
+                        <h3>Por áudio</h3>
+                        <p>Identifique uma música cantarolando.</p>
+                    </div>
+
+                    <div class="upload-area">
+                        <label for="audio-file" class="upload-button">
+                            <span class="upload-icon">↑</span>
+                            Carregar arquivo de áudio
+                        </label>
+
+                        <input
+                            type="file"
+                            id="audio-file"
+                            accept="audio/*"
+                            hidden
+                        >
+
+                        <p class="file-name" id="audio-file-name">
+                            Nenhum arquivo selecionado
+                        </p>
+                    </div>
+
+                    <div class="status-area">
+                        <p class="status" id="audio-status"></p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="identify-audio-button"
+                        class="identify-button"
+                    >
+                        Identificar música
+                    </button>
+
+                    <span class="service-label">ACRCloud</span>
+                </div>
+
+                <!-- Image identification -->
+                <div class="identification-card">
+                    <div class="card-header">
+                        <h3>Por imagem</h3>
+                        <p>Envie uma fotografia de um trecho da letra.</p>
+                    </div>
+
+                    <div class="upload-area image-upload-area">
+                        <label for="image-file" class="upload-button">
+                            <span class="upload-icon">↑</span>
+                            Carregar imagem
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image-file"
+                            accept="image/*"
+                            hidden
+                        >
+
+                        <p class="file-name" id="image-file-name">
+                            Nenhuma imagem selecionada
+                        </p>
+
+                        <div id="image-preview" class="image-preview"></div>
+                    </div>
+
+                    
+                    <div class="status-area">
+                        <p class="status" id="image-status"></p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="identify-image-button"
+                        class="identify-button"
+                    >
+                        Identificar música
+                    </button>
+
+                    <span class="service-label">Gemini Text Vision</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="result-section">
+            <h2>Letra da música</h2>
+            <pre id="lyrics-content" class="result-content"></pre>
+        </section>
+        <section class="result-section">
+            <h2>Interpretação</h2>
+            <pre id="interpretation-content" class="result-content"></pre>
+        </section>
+
+        <!-- History -->
+        <section class="history-section">
+            <h2>Histórico</h2>
+
+            <div id="history-content" class="result-content">
+                <p>Nenhuma música no histórico.</p>
+            </div>
+
+            <button id="save-history-button" class="secondary-button">
+                <i class="..."></i>
+                Adicionar ao histórico
+            </button>
+        </section>
+
+        <footer class="footer">
+            <p>
+                Os resultados gerados por inteligência artificial
+                podem conter imprecisões.
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        const $ = (id) => document.getElementById(id)
+
+        // Image preview
+        const imageFile = $("image-file")
+        const imagePreview = $("image-preview")
+        
+        imageFile.addEventListener("change", () => {
+          const file = imageFile.files[0]
+        
+          imagePreview.innerHTML = ""
+        
+          if (!file) return
+        
+          if (!file.type.startsWith("image/")) {
+            imagePreview.textContent = "Arquivo inválido."
+            imageFile.value = ""
+            return
+          }
+        
+          const image = document.createElement("img")
+          image.src = URL.createObjectURL(file)
+        
+          imagePreview.appendChild(image)
+        })
+
+        $("audio-file").addEventListener("change", () => {
+            const file = $("audio-file").files[0]
+
+            if (!file)
+                $("audio-file-name").textContent = "Nenhum arquivo selecionado"
+            else
+                $("audio-file-name").textContent = file.name
+        })
+    </script>
+    <script src="script.js"></script>
+    <script src="identification.js"></script>
+    <script src="history.js"></script>
+</body>
+</html>
